@@ -306,7 +306,7 @@ footer img{height:40px;width:auto;margin:0 auto 10px;filter:invert(78%) sepia(40
   <img src="img/projet-d.png" alt="Logo Projet D" width="150" height="150" loading="lazy">
   <div>
    <h2>Besoin d'une organisatrice ?<span class="serif">Avec Projet D, notre partenaire</span></h2>
-   <p>Pour un événement pensé de A à Z, Au Coin du Feu s'associe à Élodie Germanetto, organisatrice d'événements chez Projet D. Cochez simplement la case dans le formulaire : nous vous mettons en relation.</p>
+   <p>Pour un événement pensé de A à Z, Au Coin du Feu s'associe à Élodie Germanetto, organisatrice d'événements chez Projet D. Répondez simplement « Oui » dans le formulaire : nous vous mettons en relation.</p>
   </div>
  </div>
 </section>
@@ -397,7 +397,7 @@ footer img{height:40px;width:auto;margin:0 auto 10px;filter:invert(78%) sepia(40
      <label class="f full">Lieu de la prestation <span class="req">*</span><input type="text" id="lieu" name="lieu" autocomplete="address-level2" placeholder="Commune, salle ou adresse"></label>
      <label class="f full">Le repas se passe<select id="cadre" name="cadre"><option value="">Choisir</option><option>En extérieur</option><option>En intérieur (salle)</option><option>Les deux, selon la météo</option><option>Je ne sais pas encore</option></select></label>
     </div>
-    <div class="chips"><label class="chip"><input type="checkbox" name="orga" value="oui"><span>Je souhaite aussi une organisatrice d'événement (Projet D, notre partenaire)</span></label></div>
+    <div class="grid"><label class="f full">Accompagnement par une organisatrice d'événement (Projet D, notre partenaire)<select id="orga" name="orga"><option value="">Choisir</option><option>Oui</option><option>Non</option></select></label></div>
     <p class="err" id="e-base"></p>
    </fieldset>
 
@@ -523,7 +523,7 @@ f.addEventListener("submit",e=>{
   "Date : "+dateFr(v("date"))+(v("moment")?" ("+v("moment").toLowerCase()+")":""),
   "Lieu : "+v("lieu"),
   v("cadre")&&"Cadre : "+v("cadre"),
-  vals("orga").length&&"Organisation : souhaite être mis en relation avec Projet D",
+  v("orga")&&"Accompagnement Projet D : "+v("orga"),
   v("regime")&&"Régimes : "+v("regime"),
   v("msg")&&"Message : "+v("msg"),"§",
   "Contact : "+v("prenom")+" "+v("nom")+(v("org")?" ("+v("org")+")":""),
