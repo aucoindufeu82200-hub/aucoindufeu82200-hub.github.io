@@ -24,7 +24,9 @@ body{margin:0;background:var(--cream);color:var(--black);font:17px/1.5 "Work San
 a{color:inherit}
 .top{background:var(--must);padding:8px 16px;display:flex;align-items:center;justify-content:center;gap:10px}
 .top img{height:40px;width:auto;display:block}
-.top b{font:400 22px Anton,Impact,sans-serif;letter-spacing:.5px}
+.top b{font:400 clamp(18px,5vw,22px) Anton,Impact,sans-serif;letter-spacing:.5px;white-space:nowrap}
+.top .x{color:#fff;margin:0 4px}
+.top img.pd{height:40px;width:40px;border-radius:50%}
 main{max-width:560px;margin:0 auto;padding:16px 16px 40px}
 .poster{display:block;border-radius:16px;overflow:hidden;box-shadow:0 14px 34px -14px rgba(60,30,0,.45)}
 .poster img{display:block;width:100%;height:auto}
@@ -67,7 +69,7 @@ footer a{font-weight:600}
 </style>
 </head>
 <body>
-<div class="top"><img src="img/faces.png" alt=""><b>Au Coin du Feu</b></div>
+<div class="top"><img src="img/faces.png" alt=""><b>Au Coin du Feu <span class="x">×</span> Projet D</b><img class="pd" src="img/projet-d.png" alt=""></div>
 <main>
  <a class="poster" id="poster" href="#" target="_blank" rel="noopener"><img id="posterImg" src="" alt=""></a>
  <h1 id="t">Soirée au brasero</h1>
