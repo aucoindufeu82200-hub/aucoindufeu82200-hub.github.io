@@ -115,6 +115,7 @@ footer .slog{font-family:"Playfair Display",Georgia,serif;font-size:22px;color:#
 footer a{font-weight:700}
 @media(max-width:820px){.main .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{position:static}.stamp{position:absolute;right:16px;top:20px;width:112px}.hero{min-height:560px}}
 @media(max-width:600px){body{font-size:16px}.top b{display:none}.top img{height:40px}.hero h1{font-size:clamp(44px,12.5vw,64px)}.facts span{font-size:15px}.stamp{top:18px;width:100px}.stamp b{font-size:34px}.stamp small{font-size:12px}}
+.affiche{display:block;margin:0 0 22px}.affiche img{width:100%;max-width:420px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 </style>
 </head>
 <body>
@@ -162,6 +163,7 @@ footer a{font-weight:700}
   </section>
 
   <section class="info" aria-label="Infos pratiques">
+   <a id="affiche" class="affiche" href="#" target="_blank" rel="noopener" hidden><img id="afficheImg" src="" alt="Affiche de la soirée"></a>
    <h3>Au menu</h3>
    <ul id="menu"></ul>
    <h3>Infos pratiques</h3>
@@ -212,6 +214,7 @@ footer a{font-weight:700}
 /* ===================== RÉGLAGES : la seule partie à modifier =====================
    Pour une nouvelle soirée : copiez un bloc { ... } dans SOIREES, changez les textes.
    Chaque soirée a son propre lien : adresse de la page + #id  (ex. ...#raclette-tuilerie)
+   affiche : image de l'affiche (facultatif), à mettre dans le dossier img/.
    lienPaiement : le Payment Link Stripe de l'acompte (https://buy.stripe.com/...).
      Laissez "" tant qu'il n'existe pas : la page propose alors de réserver par WhatsApp.
    complet: true affiche "Complet" et propose la liste d'attente sur WhatsApp. */
@@ -224,11 +227,12 @@ const SOIREES = [
     id: "raclette-tuilerie",
     titre: "Raclette brasero à volonté",
     accroche: "Les Banquets de la Tuilerie",
-    date: "2027-01-15", heure: "19h30",
-    lieu: "Salle de La Tuilerie",
+    date: "2026-12-18", heure: "19h30",
+    lieu: "Les Banquets de la Tuilerie",
     adresse: "141 chemin de la Tuilerie, 82210 Saint-Nicolas-de-la-Grave",
+    affiche: "img/affiche-raclette.jpg",
     prix: 25, acompte: 5, places: 75,
-    menu: ["Raclette fondue minute au brasero, à volonté", "Pommes de terre et accompagnements", "Dessert inclus"],
+    menu: ["Raclette fondue minute au brasero, à volonté", "Pommes de terre et plateau de charcuterie", "Dessert inclus"],
     conditions: "L'acompte bloque vos places et il est déduit du prix le soir même. Remboursé si vous annulez au moins 72 heures avant la soirée.",
     lienPaiement: "",
     complet: false,
@@ -263,6 +267,7 @@ function render(){
   $("#facts").innerHTML = [longDate(ev.date) + (ev.heure ? " · " + ev.heure : ""), ev.lieu, ev.places ? ev.places + " places" : ""]
     .filter(Boolean).map(x => "<span>" + esc(x) + "</span>").join("");
   $("#price").innerHTML = "<b>" + esc(eur(ev.prix)) + "</b><small>par personne</small>";
+  if (ev.affiche) { $("#affiche").hidden = false; $("#affiche").href = ev.affiche; $("#afficheImg").src = ev.affiche; $("#afficheImg").alt = "Affiche : " + ev.titre + ", " + longDate(ev.date); } else { $("#affiche").hidden = true; }
   $("#menu").innerHTML = (ev.menu||[]).map(m => "<li>" + esc(m) + "</li>").join("");
   $("#where").innerHTML = "<b>" + esc(ev.lieu) + "</b><br>" + esc(ev.adresse) + "<br>" + esc(longDate(ev.date)) + (ev.heure ? ", à partir de " + esc(ev.heure) : "");
   $("#map").innerHTML = '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ev.adresse) + '" rel="noopener">Voir l\'itinéraire sur Google Maps</a>';
