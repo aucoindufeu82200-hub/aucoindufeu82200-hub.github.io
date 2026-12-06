@@ -8,213 +8,107 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Soirées Au Coin du Feu">
 <meta property="og:description" content="Nos prochaines soirées au feu de bois : réservez votre place.">
-<meta property="og:image" content="https://aucoindufeu82200-hub.github.io/soirees/img/raclette.jpg">
+<meta property="og:image" content="https://aucoindufeu82200-hub.github.io/soirees/img/affiche-raclette.jpg">
 <meta property="og:url" content="https://aucoindufeu82200-hub.github.io/soirees/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://aucoindufeu82200-hub.github.io/soirees/img/faces.png">
+<link rel="artifact-thumbnail" href="img/affiche-raclette.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700&family=Playfair+Display:wght@900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;600;700&display=swap">
 <style>
-/* VOICE: chaleureux et franc, comme les trois bérets du logo
-   IDEA: l'affiche de soirée du traiteur : la photo du feu, le logo, un ticket à réserver
-   PICTURE: la vraie raclette qui fond au bord du brasero, plein cadre
-   COLOUR and TYPE: moutarde du logo en aplat, noir, blanc ; Anton (lettrage du logo), Playfair Display pour le slogan, Work Sans
-   LAYOUT: photo plein écran avec titre, puis bande moutarde avec le formulaire et les infos, puis galerie noire */
-:root{color-scheme:light dark;
- --must:#edb960;--must2:#e3a744;--black:#141110;--white:#fff;
- --bg:light-dark(#edb960,#1b1714);--ink:light-dark(#141110,#f6eee4);
- --card:light-dark(#ffffff,#26201c);--cink:light-dark(#141110,#f6eee4);--soft:light-dark(#6a5b4f,#b9ab9d);--line:light-dark(#eadccb,#3b322b);
- --field:light-dark(#fbf7f1,#1d1815);--wa:#1f9e55;--hi:light-dark(#141110,#f0ba60)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Page simple : l'affiche, les infos en gros, réserver en deux gestes. */
+:root{--must:#edb960;--must2:#e3a744;--black:#141110;--cream:#fbf5ea;--soft:#6a5b4f;--line:#e6d8c5;--wa:#1f9e55}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--cream);color:var(--black);font:17px/1.5 "Work Sans",system-ui,sans-serif}
 a{color:inherit}
-.band{padding:clamp(28px,4.5vw,72px) max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
-/* barre logo */
-.top{background:var(--must);color:var(--black);padding:10px max(5vw,16px)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.top .id{display:flex;align-items:center;gap:12px;text-decoration:none}
-.top img{height:46px;width:auto;display:block}
-.top b{font-family:Anton,sans-serif;font-weight:400;font-size:22px;letter-spacing:.5px}
-.top .go{font-weight:700;text-decoration:none;background:var(--black);color:var(--must);padding:10px 16px;border-radius:999px;white-space:nowrap;font-size:15px}
-/* photo */
-.hero{position:relative;min-height:min(78vh,720px);display:flex;align-items:flex-end;color:#fff;background:#120d0a url(img/raclette.jpg) center 60%/cover no-repeat}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,8,6,.15) 0%,rgba(12,8,6,.25) 40%,rgba(12,8,6,.88) 100%)}
-.hero .wrap{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
-.tag{font-family:"Playfair Display",Georgia,serif;font-size:clamp(20px,2.4vw,26px);color:var(--must);margin:0 0 8px}
-.hero h1{font-size:clamp(48px,8.4vw,104px);letter-spacing:.5px;max-width:13ch}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.facts span{white-space:nowrap;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.28);padding:7px 14px;border-radius:999px;font-weight:600;font-size:16px}
-.stamp{width:clamp(120px,15vw,168px);aspect-ratio:1;border-radius:50%;background:var(--must);color:var(--black);display:grid;place-content:center;text-align:center;transform:rotate(-8deg);box-shadow:0 14px 30px rgba(0,0,0,.45);outline:3px dashed rgba(20,17,16,.55);outline-offset:-10px}
-.stamp b{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(38px,5vw,54px);line-height:1}
-.stamp small{font-weight:700;font-size:14px;line-height:1.2}
-/* réservation */
-.main .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,60px);align-items:start}
-.card{background:var(--card);color:var(--cink);border-radius:20px;padding:clamp(20px,3vw,34px);box-shadow:0 24px 50px -28px rgba(40,20,0,.55);margin-top:clamp(-90px,-7vw,-40px);position:relative}
-h2{font-size:clamp(32px,4vw,42px);margin-bottom:6px}
-.lead{color:var(--soft);margin:0 0 18px}
-label{display:block;font-weight:600;margin:16px 0 6px}
-label small{font-weight:400;color:var(--soft)}
-input,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);color:var(--cink);min-height:48px}
-textarea{min-height:84px;resize:vertical}
-input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--must2);outline-offset:2px}
+.top{background:var(--must);padding:8px 16px;display:flex;align-items:center;justify-content:center;gap:10px}
+.top img{height:40px;width:auto;display:block}
+.top b{font:400 22px Anton,Impact,sans-serif;letter-spacing:.5px}
+main{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+.poster{display:block;border-radius:16px;overflow:hidden;box-shadow:0 14px 34px -14px rgba(60,30,0,.45)}
+.poster img{display:block;width:100%;height:auto}
+h1{font:400 clamp(30px,8vw,40px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;margin:22px 0 4px}
+.sub{margin:0;color:var(--soft);font-weight:600}
+.facts{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.facts li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;font-size:19px;font-weight:600}
+.facts li span.i{font-size:24px;line-height:1.2}
+.facts small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+.facts .price{font:400 30px/1 Anton,Impact,sans-serif}
+.card{background:#fff;border-radius:18px;padding:20px;margin-top:22px;box-shadow:0 10px 30px -18px rgba(60,30,0,.5)}
+.card h2{font:400 28px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;min-height:50px}
+input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--must2);outline-offset:2px}
 .qty{display:flex;align-items:center;gap:10px}
-.qty button{width:48px;height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);color:var(--cink);font-size:24px;cursor:pointer}
-.qty input{width:90px;text-align:center;font-weight:700;font-size:20px}
-.total{margin:22px 0 4px;padding:16px 18px;border-radius:14px;background:light-dark(#fdf1dc,#1d1815);border:1.5px dashed var(--must2);display:grid;gap:4px}
-.total .row{display:flex;justify-content:space-between;gap:12px}
-.total .row b{white-space:nowrap}
+.qty button{width:52px;height:52px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:26px;cursor:pointer;color:var(--black)}
+.qty input{width:80px;text-align:center;font-weight:700;font-size:22px}
+.total{margin:18px 0 0;padding:14px 16px;border-radius:12px;background:#fdf1dc;border:1.5px dashed var(--must2)}
+.total .row{display:flex;justify-content:space-between;gap:10px}
 .total .now{font-size:20px;font-weight:700}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:12px;border:0;border-radius:14px;font:700 18px "Work Sans",sans-serif;text-decoration:none;cursor:pointer;padding:12px 16px;text-align:center}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;margin-top:14px;border:0;border-radius:14px;font:700 19px "Work Sans",sans-serif;text-decoration:none;cursor:pointer;padding:12px 16px;text-align:center}
 .pay{background:var(--black);color:var(--must)}
-:root[data-theme=dark] .pay{background:var(--must);color:var(--black)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pay{background:var(--must);color:var(--black)}}
 .wa{background:var(--wa);color:#fff}
-.btn:hover{filter:brightness(1.08)}
-.btn[data-block]{opacity:.6}
+.btn[data-block]{opacity:.55}
+.alt{display:block;text-align:center;margin-top:12px;font-weight:600;color:var(--wa)}
 .err{color:#c62828;font-size:15px;min-height:1.2em;margin:8px 0 0}
-.steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px}
-.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
-.steps i{font-style:normal;width:40px;height:40px;border-radius:50%;background:var(--must);color:var(--black);display:grid;place-items:center;font-family:Anton,sans-serif;font-size:20px}
-.done{display:none;margin-top:14px;padding:14px 16px;border-radius:12px;border:1.5px dashed var(--wa)}
+.done{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;border:1.5px dashed var(--wa);font-size:16px}
 .done.on{display:block}
-.closed{background:light-dark(#fdecea,#3a1612);border-radius:14px;padding:16px;font-weight:600}
-.info h3{font-size:26px;margin:30px 0 8px}
-.info h3:first-child{margin-top:0}
-.info ul{margin:0;padding-left:20px}
-.info li{margin:4px 0}
-.info p{margin:0 0 10px}
-.note{font-size:14px;opacity:.75}
-.info .faces{display:block;width:min(260px,70%);height:auto;margin:34px 0 0;opacity:.95}
-:root[data-theme=dark] .info .faces{filter:invert(1)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .info .faces{filter:invert(1)}}
-/* galerie */
-.gal{background:var(--black);color:#f6eee4}
-.gal h2{color:var(--must)}
-.gal p.l{margin:6px 0 0;color:#cdbfb2;max-width:60ch}
-.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:24px;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:#edb960 #2a2421}
-.strip figure{flex:0 0 clamp(240px,30vw,340px);margin:0;scroll-snap-align:start}
-.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block}
-.strip figcaption{font-size:15px;color:#cdbfb2;margin-top:8px}
-.nav{display:flex;gap:10px;margin-top:12px}
-.nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid #4a3f37;background:transparent;color:#f6eee4;font-size:20px;cursor:pointer}
-/* autres soirées */
-.more{background:var(--must2);color:var(--black)}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:16px}
-.ev{display:block;text-decoration:none;background:#fff;color:var(--black);border-radius:14px;padding:16px 18px}
-.ev b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:22px;line-height:1.1;margin-bottom:4px}
-.ev.cur{outline:3px solid var(--black)}
-footer{background:var(--must);color:var(--black);font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
-footer img{width:200px;height:auto;display:block}
-footer .slog{font-family:"Playfair Display",Georgia,serif;font-size:22px;color:#fff;margin:6px 0 0;text-shadow:0 1px 0 rgba(0,0,0,.15)}
-footer a{font-weight:700}
-@media(max-width:820px){.main .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{position:static}.stamp{position:absolute;right:16px;top:20px;width:112px}.hero{min-height:560px}}
-@media(max-width:600px){body{font-size:16px}.top b{display:none}.top img{height:40px}.hero h1{font-size:clamp(44px,12.5vw,64px)}.facts span{font-size:15px}.stamp{top:18px;width:100px}.stamp b{font-size:34px}.stamp small{font-size:12px}}
-.affiche{display:block;margin:0 0 22px}.affiche img{width:100%;max-width:420px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.closed{background:#fdecea;border-radius:12px;padding:14px;font-weight:600;margin:14px 0 0}
+.small{font-size:14px;color:var(--soft);margin:14px 0 0}
+.more{margin-top:26px}
+.more h3{font:400 22px Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 10px}
+.ev{display:block;text-decoration:none;background:#fff;border-radius:12px;padding:12px 14px;margin-top:8px;border:1.5px solid var(--line)}
+.ev.cur{border-color:var(--black)}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:5;max-width:536px;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:opacity .2s}
+.sticky.off{opacity:0;pointer-events:none}
+footer{padding-bottom:90px!important;text-align:center;font-size:14px;color:var(--soft);padding:10px 16px 30px}
+footer a{font-weight:600}
 </style>
 </head>
 <body>
+<div class="top"><img src="img/faces.png" alt=""><b>Au Coin du Feu</b></div>
+<main>
+ <a class="poster" id="poster" href="#" target="_blank" rel="noopener"><img id="posterImg" src="" alt=""></a>
+ <h1 id="t">Soirée au brasero</h1>
+ <p class="sub" id="st"></p>
+ <ul class="facts" id="facts"></ul>
 
-<div class="top"><div class="wrap">
- <a class="id" href="#resa"><img src="img/faces.png" alt="Logo Au Coin du Feu : trois visages à béret"><b>Au Coin du Feu</b></a>
- <a class="go" href="#resa">Réserver</a>
-</div></div>
+ <section class="card" id="resa" aria-labelledby="rh">
+  <h2 id="rh">Réserver ma place</h2>
+  <p class="closed" id="closed" hidden>Cette soirée est passée. Merci à tous ceux qui sont venus !</p>
+  <form id="f" novalidate>
+   <label for="nom">Nom et prénom</label>
+   <input id="nom" autocomplete="name" placeholder="ex. Marie Dupont">
+   <label for="tel">Téléphone</label>
+   <input id="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78">
+   <label for="nb">Nombre de personnes</label>
+   <div class="qty"><button type="button" id="minus" aria-label="Une personne de moins">−</button><input id="nb" type="number" min="1" max="30" value="2" inputmode="numeric"><button type="button" id="plus" aria-label="Une personne de plus">+</button></div>
+   <div class="total" id="tot" aria-live="polite"></div>
+   <p class="err" id="err"></p>
+   <a class="btn pay" id="payBtn" href="#" rel="noopener">Payer l'acompte</a>
+   <a class="btn wa" id="waBtn" href="#" rel="noopener">Réserver sur WhatsApp</a>
+   <a class="alt" id="waAlt" href="#" rel="noopener">Une question ? Écrivez-nous sur WhatsApp</a>
+   <div class="done" id="done"></div>
+  </form>
+  <p class="small" id="cond"></p>
+  <p class="small" id="sample"></p>
+ </section>
 
-<header class="hero band">
- <div class="wrap">
-  <div>
-   <p class="tag" id="st">Cuisson au feu de bois</p>
-   <h1 id="t">Soirée au brasero</h1>
-   <div class="facts" id="facts"></div>
-  </div>
-  <div class="stamp" id="price"></div>
- </div>
-</header>
-
-<main class="main band">
- <div class="wrap">
-  <section class="card" id="resa" aria-labelledby="rh">
-   <h2 id="rh">Réservez vos places</h2>
-   <p class="lead" id="rl"></p>
-   <div id="formzone">
-   <p class="closed" id="closed" hidden>Cette soirée est passée. Merci à tous ceux qui sont venus !</p>
-   <form id="f" novalidate>
-    <label for="nom">Nom et prénom</label>
-    <input id="nom" name="nom" autocomplete="name" required placeholder="ex. Marie Dupont">
-    <label for="tel">Téléphone <small>(pour vous prévenir le jour J)</small></label>
-    <input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78">
-    <label for="nb">Nombre de personnes</label>
-    <div class="qty"><button type="button" id="minus" aria-label="Une personne de moins">−</button><input id="nb" type="number" min="1" max="30" value="2" inputmode="numeric"><button type="button" id="plus" aria-label="Une personne de plus">+</button></div>
-    <label for="msg">Un mot pour nous <small>(facultatif : allergies, table avec des amis…)</small></label>
-    <textarea id="msg"></textarea>
-    <div class="total" id="tot" aria-live="polite"></div>
-    <p class="err" id="err"></p>
-    <a class="btn pay" id="payBtn" href="#" rel="noopener">Payer l'acompte</a>
-    <a class="btn wa" id="waBtn" href="#" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg><span id="waTxt">Envoyer ma réservation sur WhatsApp</span></a>
-    <div class="done" id="done"><b>Merci !</b> <span id="doneTxt"></span></div>
-   </form>
-   </div>
-   <ol class="steps" id="steps"></ol>
-  </section>
-
-  <section class="info" aria-label="Infos pratiques">
-   <a id="affiche" class="affiche" href="#" target="_blank" rel="noopener" hidden><img id="afficheImg" src="" alt="Affiche de la soirée"></a>
-   <h3>Au menu</h3>
-   <ul id="menu"></ul>
-   <h3>Infos pratiques</h3>
-   <p id="where"></p>
-   <p id="map"></p>
-   <h3>L'acompte</h3>
-   <p id="cond"></p>
-   <h3>Une question ?</h3>
-   <p id="ask"></p>
-   <p class="note" id="sample"></p>
-   <img class="faces" src="img/faces.png" alt="" aria-hidden="true">
-  </section>
- </div>
+ <section class="more" id="moreband" hidden>
+  <h3>Nos autres soirées</h3>
+  <div id="list"></div>
+ </section>
 </main>
-
-<section class="gal band" aria-labelledby="gh">
- <div class="wrap">
-  <h2 id="gh">Au coin du feu, en vrai</h2>
-  <p class="l">Brasero sur remorque, rôtissoire et cuisson au feu de bois, du Tarn-et-Garonne aux quatre coins de vos fêtes.</p>
-  <div class="strip" id="strip">
-   <figure><img src="img/flambe.jpg" alt="Le cuisinier flambe la plancha du brasero en plein air" loading="lazy"><figcaption>Le brasero en plein été</figcaption></figure>
-   <figure><img src="img/equipe.jpg" alt="L'équipe Au Coin du Feu prépare la remorque brasero" loading="lazy"><figcaption>L'équipe à la remorque</figcaption></figure>
-   <figure><img src="img/nuit.jpg" alt="Le brasero fume dans la nuit, devant le camion Au Coin du Feu" loading="lazy"><figcaption>Soirée raclette à La Tuilerie</figcaption></figure>
-   <figure><img src="img/flotte.jpg" alt="Le camion et les deux remorques devant une maison en briques" loading="lazy"><figcaption>Le camion et les remorques</figcaption></figure>
-   <figure><img src="img/coquillages.jpg" alt="Grand plat de coques et moules au citron, cuits au feu" loading="lazy"><figcaption>Coques et moules au feu de bois</figcaption></figure>
-   <figure><img src="img/buffet.jpg" alt="Buffet de charcuterie, cornichons et pain sous la tonnelle" loading="lazy"><figcaption>Charcuterie, cornichons, pain de campagne</figcaption></figure>
-  </div>
-  <div class="nav"><button type="button" id="prev" aria-label="Photo précédente">←</button><button type="button" id="next" aria-label="Photo suivante">→</button></div>
- </div>
-</section>
-
-<section class="more band" id="moreband" hidden>
- <div class="wrap">
-  <h2>Nos prochaines soirées</h2>
-  <div class="list" id="list"></div>
- </div>
-</section>
-
-<footer class="band">
- <div class="wrap">
-  <div><img src="img/logo.png" alt="Au Coin du Feu, traiteur évènementiel, brasero et rôtissoire"><p class="slog">Cuisson au feu de bois</p></div>
-  <div>Moissac, Tarn-et-Garonne<br><a href="https://www.instagram.com/aucoindufeu82/" rel="noopener">Instagram @aucoindufeu82</a></div>
- </div>
-</footer>
+<a class="btn pay sticky" id="sticky" href="#resa">Réserver ma place</a>
+<footer>Au Coin du Feu · Traiteur au feu de bois · Moissac<br><a href="https://www.instagram.com/aucoindufeu82/" rel="noopener">Instagram @aucoindufeu82</a></footer>
 
 <script>
 {
 /* ===================== RÉGLAGES : la seule partie à modifier =====================
    Pour une nouvelle soirée : copiez un bloc { ... } dans SOIREES, changez les textes.
    Chaque soirée a son propre lien : adresse de la page + #id  (ex. ...#raclette-tuilerie)
-   affiche : image de l'affiche (facultatif), à mettre dans le dossier img/.
+   affiche : l'image de l'affiche, à mettre dans le dossier img/.
    lienPaiement : le Payment Link Stripe de l'acompte (https://buy.stripe.com/...).
      Laissez "" tant qu'il n'existe pas : la page propose alors de réserver par WhatsApp.
    complet: true affiche "Complet" et propose la liste d'attente sur WhatsApp. */
@@ -245,12 +139,11 @@ const $ = s => document.querySelector(s);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const eur = n => (Math.round(n*100)/100).toLocaleString("fr-FR",{minimumFractionDigits:Number.isInteger(n)?0:2}) + " €";
 const toDate = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
-const longDate = s => { const t = toDate(s).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}); return t.charAt(0).toUpperCase()+t.slice(1); };
+const longDate = s => { const t = toDate(s).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}); return t.charAt(0).toUpperCase()+t.slice(1); };
 const today = new Date(); today.setHours(0,0,0,0);
 const upcoming = SOIREES.filter(e => toDate(e.date) >= today).sort((a,b) => toDate(a.date)-toDate(b.date));
 const waLink = txt => "https://wa.me/" + CONTACT.whatsapp + "?text=" + encodeURIComponent(txt);
-
-let ev = null;
+let ev = null, hasPay = false;
 
 function pick(){
   const h = decodeURIComponent(location.hash.slice(1));
@@ -262,42 +155,28 @@ function pick(){
 function render(){
   const past = toDate(ev.date) < today;
   document.title = ev.titre + " · Au Coin du Feu";
+  $("#poster").hidden = !ev.affiche;
+  if (ev.affiche) { $("#poster").href = ev.affiche; $("#posterImg").src = ev.affiche; $("#posterImg").alt = "Affiche : " + ev.titre + ", " + longDate(ev.date) + ", " + eur(ev.prix); }
   $("#t").textContent = ev.titre;
   $("#st").textContent = ev.accroche || "";
-  $("#facts").innerHTML = [longDate(ev.date) + (ev.heure ? " · " + ev.heure : ""), ev.lieu, ev.places ? ev.places + " places" : ""]
-    .filter(Boolean).map(x => "<span>" + esc(x) + "</span>").join("");
-  $("#price").innerHTML = "<b>" + esc(eur(ev.prix)) + "</b><small>par personne</small>";
-  if (ev.affiche) { $("#affiche").hidden = false; $("#affiche").href = ev.affiche; $("#afficheImg").src = ev.affiche; $("#afficheImg").alt = "Affiche : " + ev.titre + ", " + longDate(ev.date); } else { $("#affiche").hidden = true; }
-  $("#menu").innerHTML = (ev.menu||[]).map(m => "<li>" + esc(m) + "</li>").join("");
-  $("#where").innerHTML = "<b>" + esc(ev.lieu) + "</b><br>" + esc(ev.adresse) + "<br>" + esc(longDate(ev.date)) + (ev.heure ? ", à partir de " + esc(ev.heure) : "");
-  $("#map").innerHTML = '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ev.adresse) + '" rel="noopener">Voir l\'itinéraire sur Google Maps</a>';
-  $("#cond").textContent = "Pour réserver, nous demandons un acompte de " + eur(ev.acompte) + " par personne. " + (ev.conditions || "");
-  $("#ask").innerHTML = 'Écrivez-nous sur <a href="' + esc(waLink("Bonjour, j'ai une question sur la soirée « " + ev.titre + " » du " + longDate(ev.date) + ".")) + '" rel="noopener">WhatsApp</a> ou appelez le <span style="white-space:nowrap">' + esc(CONTACT.telAffiche) + "</span>.";
-  $("#sample").textContent = ev.exemple ? "Soirée d'exemple : la date est à confirmer." : "";
-  const hasPay = /^https:\/\//.test(ev.lienPaiement || "");
-  $("#payBtn").hidden = !hasPay;
-  $("#rl").textContent = past ? "" : hasPay
-    ? "Remplissez vos infos, payez l'acompte en ligne, et vos places sont gardées."
-    : "Remplissez vos infos et envoyez-les nous sur WhatsApp : on vous confirme vos places.";
-  $("#waTxt").textContent = ev.complet ? "M'inscrire sur la liste d'attente" : hasPay ? "Prévenir Au Coin du Feu sur WhatsApp" : "Envoyer ma réservation sur WhatsApp";
+  const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ev.adresse);
+  $("#facts").innerHTML =
+    '<li><span class="i" aria-hidden="true">📅</span><span>' + esc(longDate(ev.date)) + (ev.heure ? " · " + esc(ev.heure) : "") + "</span></li>" +
+    '<li><span class="i" aria-hidden="true">📍</span><span>' + esc(ev.lieu) + '<small><a href="' + maps + '" rel="noopener">' + esc(ev.adresse) + "</a></small></span></li>" +
+    '<li><span class="i" aria-hidden="true">🔥</span><span><span class="price">' + esc(eur(ev.prix)) + "</span> par personne<small>" + esc((ev.menu||[]).join(" · ")) + "</small></span></li>";
+  hasPay = /^https:\/\//.test(ev.lienPaiement || "") && !ev.complet;
   $("#closed").hidden = !past; $("#f").hidden = past;
-  if (!past && ev.complet) {
-    $("#payBtn").hidden = true;
-    $("#rl").textContent = "Cette soirée est complète. Laissez vos infos, on vous prévient si des places se libèrent.";
-  }
-  $("#steps").innerHTML = (hasPay && !ev.complet && !past ? [
-    ["1","Indiquez votre nom et le nombre de personnes."],
-    ["2","Payez l'acompte par carte (paiement sécurisé Stripe). Choisissez sur la page de paiement le même nombre de places."],
-    ["3","Envoyez-nous le message WhatsApp pour qu'on vous confirme. Le reste se paie sur place."]
-  ] : []).map(s => "<li><i>" + s[0] + "</i><span>" + esc(s[1]) + "</span></li>").join("");
-  renderList();
-  update();
-}
-
-function renderList(){
+  $("#payBtn").hidden = !hasPay;
+  $("#waBtn").hidden = hasPay;
+  $("#waAlt").hidden = !hasPay;
+  $("#waBtn").textContent = ev.complet ? "Complet : liste d'attente sur WhatsApp" : "Réserver sur WhatsApp";
+  $("#waAlt").href = waLink("Bonjour, j'ai une question sur la soirée « " + ev.titre + " » du " + longDate(ev.date) + ".");
+  $("#cond").textContent = "Acompte de " + eur(ev.acompte) + " par personne, déduit le soir même. " + (ev.conditions || "").replace(/^L'acompte bloque vos places et il est déduit du prix le soir même\. ?/, "") + " Contact : " + CONTACT.telAffiche + ".";
+  $("#sample").textContent = ev.exemple ? "Soirée d'exemple : la date est à confirmer." : "";
   const others = upcoming;
   $("#moreband").hidden = others.length < 2;
-  $("#list").innerHTML = others.map(e => '<a class="ev' + (e === ev ? " cur" : "") + '" href="#' + esc(e.id) + '"><b>' + esc(e.titre) + "</b>" + esc(longDate(e.date)) + "<br>" + esc(e.lieu) + " · " + esc(eur(e.prix)) + "</a>").join("");
+  $("#list").innerHTML = others.map(e => '<a class="ev' + (e === ev ? " cur" : "") + '" href="#' + esc(e.id) + '"><b>' + esc(e.titre) + "</b><br>" + esc(longDate(e.date)) + " · " + esc(e.lieu) + " · " + esc(eur(e.prix)) + "</a>").join("");
+  update();
 }
 
 function nb(){ const n = parseInt($("#nb").value, 10); return isNaN(n) ? 0 : n; }
@@ -305,23 +184,14 @@ function nb(){ const n = parseInt($("#nb").value, 10); return isNaN(n) ? 0 : n; 
 function update(){
   const n = Math.max(0, nb());
   $("#tot").innerHTML =
-    '<div class="row"><span>Total de la soirée (' + n + " × " + esc(eur(ev.prix)) + ")</span><b>" + esc(eur(n*ev.prix)) + "</b></div>" +
-    '<div class="row now"><span>Acompte à payer maintenant</span><b>' + esc(eur(n*ev.acompte)) + "</b></div>" +
-    '<div class="row"><span>Reste à régler sur place</span><b>' + esc(eur(n*(ev.prix-ev.acompte))) + "</b></div>";
+    '<div class="row now"><span>Acompte maintenant</span><b>' + esc(eur(n*ev.acompte)) + "</b></div>" +
+    '<div class="row"><span>Reste sur place (' + n + " × " + esc(eur(ev.prix)) + " − acompte)</span><b>" + esc(eur(n*(ev.prix-ev.acompte))) + "</b></div>";
   $("#payBtn").textContent = "Payer l'acompte de " + eur(n*ev.acompte);
-  const ok = $("#nom").value.trim().length > 1 && n >= 1;
+  const nom = $("#nom").value.trim(), tel = $("#tel").value.trim();
+  const ok = nom.length > 1 && n >= 1;
   $("#err").textContent = "";
-  const nom = $("#nom").value.trim(), tel = $("#tel").value.trim(), msg = $("#msg").value.trim();
-  const lines = [
-    (ev.complet ? "Liste d'attente : " : "Réservation : ") + ev.titre + ", " + longDate(ev.date),
-    "Nom : " + nom,
-    "Personnes : " + n,
-    tel ? "Téléphone : " + tel : "",
-    ($("#payBtn").hidden ? "" : "Acompte payé en ligne : " + eur(n*ev.acompte)),
-    msg ? "Message : " + msg : ""
-  ].filter(Boolean);
-  $("#waBtn").href = waLink(lines.join("\n"));
-  if (!$("#payBtn").hidden) {
+  $("#waBtn").href = waLink([(ev.complet ? "Liste d'attente : " : "Réservation : ") + ev.titre + ", " + longDate(ev.date), "Nom : " + nom, "Personnes : " + n, tel ? "Téléphone : " + tel : ""].filter(Boolean).join("\n"));
+  if (hasPay) {
     const ref = (ev.id + "_" + nom.normalize("NFD").replace(/[^A-Za-z0-9]+/g, "-") + "_" + n).slice(0, 190);
     $("#payBtn").href = ev.lienPaiement + (ev.lienPaiement.includes("?") ? "&" : "?") + "client_reference_id=" + encodeURIComponent(ref);
   }
@@ -332,33 +202,27 @@ function update(){
 function guard(e){
   if (e.currentTarget.dataset.block) {
     e.preventDefault();
-    $("#err").textContent = $("#nom").value.trim().length < 2 ? "Indiquez votre nom pour qu'on retrouve votre réservation." : "Indiquez au moins une personne.";
-    $("#nom").value.trim().length < 2 ? $("#nom").focus() : $("#nb").focus();
+    const noName = $("#nom").value.trim().length < 2;
+    $("#err").textContent = noName ? "Indiquez votre nom pour retrouver votre réservation." : "Indiquez au moins une personne.";
+    (noName ? $("#nom") : $("#nb")).focus();
     return;
   }
-  const isPay = e.currentTarget.id === "payBtn";
-  $("#doneTxt").textContent = isPay
-    ? "La page de paiement s'ouvre. Une fois l'acompte réglé, envoyez-nous le message WhatsApp ci-dessus pour qu'on vous confirme."
-    : "Votre message WhatsApp est prêt : il ne reste qu'à l'envoyer. On vous confirme vos places au plus vite.";
+  $("#done").textContent = e.currentTarget.id === "payBtn"
+    ? "La page de paiement sécurisé s'ouvre. Indiquez-y le même nombre de places : vos places sont gardées dès le paiement."
+    : "Votre message WhatsApp est prêt : il ne reste qu'à l'envoyer. Nous vous confirmons vos places au plus vite.";
   $("#done").classList.add("on");
 }
 
-{
-  try { const s = JSON.parse(localStorage.getItem("acdf-resa") || "{}"); if (s.nom) $("#nom").value = s.nom; if (s.tel) $("#tel").value = s.tel; } catch(e) {}
-  ["#nom","#tel","#nb","#msg"].forEach(s => $(s).addEventListener("input", update));
-  $("#minus").addEventListener("click", () => { $("#nb").value = Math.max(1, nb()-1); update(); });
-  $("#plus").addEventListener("click", () => { $("#nb").value = Math.min(30, nb()+1); update(); });
-  $("#f").addEventListener("submit", e => e.preventDefault());
-  $("#payBtn").addEventListener("click", guard);
-  $("#waBtn").addEventListener("click", guard);
-}
-const strip = $("#strip");
-const step = d => strip.scrollBy({left: d * (strip.querySelector("figure").offsetWidth + 14), behavior: "smooth"});
-$("#prev").addEventListener("click", () => step(-1));
-$("#next").addEventListener("click", () => step(1));
-strip.tabIndex = 0;
-strip.addEventListener("keydown", e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+try { const s = JSON.parse(localStorage.getItem("acdf-resa") || "{}"); if (s.nom) $("#nom").value = s.nom; if (s.tel) $("#tel").value = s.tel; } catch(e) {}
+["#nom","#tel","#nb"].forEach(s => $(s).addEventListener("input", update));
+$("#minus").addEventListener("click", () => { $("#nb").value = Math.max(1, nb()-1); update(); });
+$("#plus").addEventListener("click", () => { $("#nb").value = Math.min(30, nb()+1); update(); });
+$("#f").addEventListener("submit", e => e.preventDefault());
+$("#payBtn").addEventListener("click", guard);
+$("#waBtn").addEventListener("click", guard);
 window.addEventListener("hashchange", pick);
+if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(x => $("#sticky").classList.toggle("off", x.isIntersecting)), {threshold: .15}).observe($("#resa"));
+$("#sticky").addEventListener("click", e => { e.preventDefault(); $("#resa").scrollIntoView({behavior: "smooth"}); setTimeout(() => $("#nom").focus({preventScroll: true}), 500); });
 pick();
 }
 </script>
