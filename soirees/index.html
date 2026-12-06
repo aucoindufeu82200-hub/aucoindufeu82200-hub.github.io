@@ -52,6 +52,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--must2);
 .pay{background:var(--black);color:var(--must)}
 .wa{background:var(--wa);color:#fff}
 .btn[data-block]{opacity:.55}
+.hint{text-align:center;font-weight:600;margin:8px 0 0;font-size:16px}
 .alt{display:block;text-align:center;margin-top:12px;font-weight:600;color:var(--wa)}
 .err{color:#c62828;font-size:15px;min-height:1.2em;margin:8px 0 0}
 .done{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;border:1.5px dashed var(--wa);font-size:16px}
@@ -89,6 +90,7 @@ footer a{font-weight:600}
    <div class="total" id="tot" aria-live="polite"></div>
    <p class="err" id="err"></p>
    <a class="btn pay" id="payBtn" href="#" rel="noopener">Payer l'acompte</a>
+   <p class="hint" id="payHint"></p>
    <a class="btn wa" id="waBtn" href="#" rel="noopener">Réserver sur WhatsApp</a>
    <a class="alt" id="waAlt" href="#" rel="noopener">Une question ? Écrivez-nous sur WhatsApp</a>
    <div class="done" id="done"></div>
@@ -189,6 +191,8 @@ function update(){
     '<div class="row now"><span>Acompte maintenant</span><b>' + esc(eur(n*ev.acompte)) + "</b></div>" +
     '<div class="row"><span>Reste sur place (' + n + " × " + esc(eur(ev.prix)) + " − acompte)</span><b>" + esc(eur(n*(ev.prix-ev.acompte))) + "</b></div>";
   $("#payBtn").textContent = "Payer l'acompte de " + eur(n*ev.acompte);
+  $("#payHint").hidden = !hasPay;
+  $("#payHint").textContent = "Sur la page de paiement, choisissez " + n + (n > 1 ? " places" : " place") + " (quantité).";
   const nom = $("#nom").value.trim(), tel = $("#tel").value.trim();
   const ok = nom.length > 1 && n >= 1;
   $("#err").textContent = "";
@@ -210,7 +214,7 @@ function guard(e){
     return;
   }
   $("#done").textContent = e.currentTarget.id === "payBtn"
-    ? "La page de paiement sécurisé s'ouvre. Indiquez-y le même nombre de places : vos places sont gardées dès le paiement."
+    ? "La page de paiement sécurisé s'ouvre. Indiquez-y " + Math.max(1, nb()) + " en quantité : vos places sont gardées dès le paiement."
     : "Votre message WhatsApp est prêt : il ne reste qu'à l'envoyer. Nous vous confirmons vos places au plus vite.";
   $("#done").classList.add("on");
 }
