@@ -161,6 +161,17 @@ input:hover,select:hover,textarea:hover{border-color:var(--mute)}
 .addr b{color:var(--ink);white-space:nowrap}
 
 /* réseaux */
+.trust{border-top:1px solid var(--line)}
+.trust .wrap{text-align:center}
+.trust h2{font-size:clamp(28px,3.8vw,42px)}
+.trust .lead{color:var(--mute);margin:10px auto 0;max-width:560px}
+.logos{list-style:none;padding:0;margin:clamp(24px,4vw,40px) 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,2vw,20px)}
+.logos li{flex:0 1 calc((100% - 2*clamp(12px,2vw,20px))/3);background:#fff;border:1px solid #ece4da;border-radius:14px;height:clamp(110px,14vw,150px);display:flex;align-items:center;justify-content:center;padding:16px 20px}
+.logos img{max-height:100%;max-width:100%;width:auto;object-fit:contain}
+.logos img.round{height:100%;aspect-ratio:1}
+.logos .name{font:900 clamp(17px,2vw,22px)/1.15 "Playfair Display",Georgia,serif;color:#141110}
+.logos .name small{display:block;font:600 11px "Work Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8a7d72;margin-top:6px}
+@media(max-width:640px){.logos li{flex-basis:calc((100% - clamp(12px,2vw,20px))/2)}}
 .social{background:var(--mus);color:var(--coal)}
 .social .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
 .social h2{font-size:clamp(28px,3.8vw,40px)}
@@ -437,6 +448,21 @@ footer img{height:40px;width:auto;margin:0 auto 10px;filter:invert(78%) sepia(40
   </section>
  </div>
 </main>
+
+<section class="trust band" id="references">
+ <div class="wrap">
+  <p class="kick">Nos références</p>
+  <h2>Ils nous font confiance</h2>
+  <p class="lead">Entreprises, collectivités et associations : Au Coin du Feu a eu le plaisir d'allumer le brasero pour eux.</p>
+  <ul class="logos">
+   <li><img src="img/partenaires/spie.png" alt="SPIE" loading="lazy"></li>
+   <li><img src="img/partenaires/t3m-lavail.png" alt="T3M Lavail" loading="lazy"></li>
+   <li><img src="img/partenaires/terres-des-confluences.jpg" alt="Terres des Confluences, communauté de communes" loading="lazy"></li>
+   <li><img class="round" src="img/partenaires/asom.png" alt="ASOM, Association pour la Sauvegarde de l'Œuf Mayonnaise" loading="lazy"></li>
+   <li><img class="round" src="img/partenaires/domaine-de-thermes.png" alt="Domaine de Thermes, Auvillar" loading="lazy"></li>
+  </ul>
+ </div>
+</section>
 
 <section class="social band">
  <div class="wrap">
